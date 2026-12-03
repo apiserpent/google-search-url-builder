@@ -49,6 +49,12 @@
   button, .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; text-decoration:none; font-family:inherit; }
   button.primary, .btn.primary { background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent); }
   button.ghost, .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .tabs { display:flex; gap:6px; margin-bottom:8px; }
+  .tab { padding:5px 12px; font-size:13px; background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .tab[aria-pressed="true"] { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  .cta { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
+  .cta h2 { margin:0 0 6px; }
+  .cta p { margin:0; color:var(--muted); max-width:560px; }
   .status { color:var(--muted); font-size:13px; min-height:18px; }
   .tablewrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; min-width:520px; }
@@ -62,14 +68,44 @@
   p.body { color:var(--muted); max-width:820px; }
   footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Google Search URL Builder and UULE Generator",
+      "url": "https://apiserpent.github.io/google-search-url-builder/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "description": "Build a Google search URL with country, language, date range, search operators and a UULE location. Runs in the browser.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Serpent API", "url": "https://apiserpent.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does this tool send my searches anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The URL is assembled by JavaScript on this page. Nothing is sent until you open the Google link yourself." } },
+        { "@type": "Question", "name": "Why do I see different results from someone in that country?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The URL parameters tell Google which country, language and location to use, but Google also looks at your IP address, device and sign-in state. For results that match a real local user, the request has to come from that location." } },
+        { "@type": "Question", "name": "Can I get more than 10 results per page?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the start offset to move through pages. This tool does not set a results-per-page value, because Google no longer reliably honours one." } },
+        { "@type": "Question", "name": "How do I get these results as data instead of a web page?",
+          "acceptedAnswer": { "@type": "Answer", "text": "That is what a SERP API is for. The request shown under Same search as JSON, by API returns the results as structured JSON from Serpent API. It needs an API key; new accounts start with 10 free calls." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
 
 <header class="top">
-  <a class="brand" href="https://apiserpent.com/">Serpent API</a>
+  <a class="brand" href="https://apiserpent.com/?utm_source=url-builder&utm_medium=free-tool">Serpent API</a>
   <nav>
-    <a href="https://apiserpent.com/docs">Docs</a>
+    <a href="https://apiserpent.com/docs?utm_source=url-builder&utm_medium=free-tool">Docs</a>
     <a href="https://github.com/apiserpent">GitHub</a>
   </nav>
 </header>
@@ -130,7 +166,20 @@
 
     <fieldset>
       <legend>Exact location (UULE)</legend>
-      <label><span>Canonical location name</span><input type="text" id="loc" placeholder="Austin,Texas,United States" autocomplete="off"></label>
+      <label><span>Canonical location name</span><input type="text" id="loc" list="locExamples" placeholder="Austin,Texas,United States" autocomplete="off">
+        <datalist id="locExamples">
+          <option value="New York,New York,United States">
+          <option value="Los Angeles,California,United States">
+          <option value="Chicago,Illinois,United States">
+          <option value="Austin,Texas,United States">
+          <option value="London,England,United Kingdom">
+          <option value="Toronto,Ontario,Canada">
+          <option value="Sydney,New South Wales,Australia">
+          <option value="Berlin,Berlin,Germany">
+          <option value="Paris,Ile-de-France,France">
+          <option value="Mumbai,Maharashtra,India">
+          <option value="Bengaluru,Karnataka,India">
+        </datalist></label>
       <p class="hint">Use the name exactly as Google lists it in its geo targets table: city, region and country separated by commas with no spaces after the commas.</p>
     </fieldset>
 
@@ -163,14 +212,33 @@
     </div>
 
     <h3>Same search as JSON, by API</h3>
+    <div class="tabs" role="group" aria-label="Snippet language">
+      <button type="button" class="tab" data-lang="curl" aria-pressed="true">curl</button>
+      <button type="button" class="tab" data-lang="python" aria-pressed="false">Python</button>
+      <button type="button" class="tab" data-lang="node" aria-pressed="false">Node.js</button>
+    </div>
     <p class="outbox" id="outApi"></p>
     <div class="actions">
       <button class="ghost" type="button" id="copyApi">Copy request</button>
-      <a class="btn ghost" href="https://apiserpent.com/docs">API docs</a>
+      <a class="btn primary" href="https://apiserpent.com/?utm_source=url-builder&utm_medium=free-tool&utm_content=snippet">Get a free API key</a>
+      <a class="btn ghost" href="https://apiserpent.com/docs?utm_source=url-builder&utm_medium=free-tool&utm_content=snippet">API docs</a>
     </div>
     <p class="status" id="status"></p>
   </div>
 </div>
+
+<section>
+  <div class="cta">
+    <div>
+      <h2>Need the results as data, not a web page?</h2>
+      <p>Serpent API returns search results from Google, Bing, Yahoo, DuckDuckGo and Brave as structured JSON. Pay as you go, no subscription, and 10 free API calls to try it.</p>
+    </div>
+    <div>
+      <a class="btn primary" href="https://apiserpent.com/?utm_source=url-builder&utm_medium=free-tool&utm_content=cta">Get a free API key</a>
+      <a class="btn ghost" href="https://apiserpent.com/docs?utm_source=url-builder&utm_medium=free-tool&utm_content=cta">Read the docs</a>
+    </div>
+  </div>
+</section>
 
 <section>
   <h2>What each parameter does</h2>
@@ -205,11 +273,11 @@
   <details><summary>Does this tool send my searches anywhere?</summary><p>No. The URL is assembled by JavaScript on this page. Nothing is sent until you open the Google link yourself.</p></details>
   <details><summary>Why do I see different results from someone in that country?</summary><p>The URL parameters tell Google which country, language and location to use, but Google also looks at your IP address, device and sign-in state. For results that match a real local user, the request has to come from that location.</p></details>
   <details><summary>Can I get more than 10 results per page?</summary><p>Use the start offset to move through pages. This tool does not set a results-per-page value, because Google no longer reliably honours one.</p></details>
-  <details><summary>How do I get these results as data instead of a web page?</summary><p>That is what a SERP API is for. The request shown under "Same search as JSON, by API" returns the results as structured JSON from <a href="https://apiserpent.com/">Serpent API</a>. It needs an API key; new accounts start with 10 free calls.</p></details>
+  <details><summary>How do I get these results as data instead of a web page?</summary><p>That is what a SERP API is for. The request shown under "Same search as JSON, by API" returns the results as structured JSON from <a href="https://apiserpent.com/?utm_source=url-builder&utm_medium=free-tool&utm_content=faq">Serpent API</a>. It needs an API key; new accounts start with 10 free calls.</p></details>
 </section>
 
 <footer>
-  Free tool by <a href="https://apiserpent.com/">Serpent API</a>. Google is a trademark of Google LLC; this tool is not affiliated with Google.
+  Free tool by <a href="https://apiserpent.com/?utm_source=url-builder&utm_medium=free-tool&utm_content=footer">Serpent API</a>. Google is a trademark of Google LLC; this tool is not affiliated with Google.
 </footer>
 
 </div>
@@ -285,16 +353,32 @@ function buildGoogleUrl(o) {
 }
 
 // Serpent API request for the same search. Only documented parameters are used.
-function buildApiRequest(o) {
+function apiParts(o) {
   var query = buildQuery(o);
-  if (!query) return "";
+  if (!query) return null;
   var path = { "": "/api/search", nws: "/api/news", isch: "/api/images", vid: "/api/videos" }[o.tbm || ""];
   var pairs = [["q", query]];
   if (o.gl) pairs.push(["country", o.gl]);
   // The images endpoint has no freshness parameter and the videos endpoint has no language parameter.
   if (o.hl && o.tbm !== "vid") pairs.push(["language", o.hl]);
   if (o.time && o.tbm !== "isch") pairs.push(["freshness", o.time]);
-  return 'curl "https://apiserpent.com' + path + "?" + encodeParams(pairs) + '" \\\n  -H "X-API-Key: $SERPENT_API_KEY"';
+  return { url: "https://apiserpent.com" + path, pairs: pairs };
+}
+
+function buildApiRequest(o, lang) {
+  var parts = apiParts(o);
+  if (!parts) return "";
+  if (lang === "python") {
+    var py = parts.pairs.map(function (p) { return "        " + JSON.stringify(p[0]) + ": " + JSON.stringify(p[1]) + ","; }).join("\n");
+    return 'import os\nimport requests\n\nresponse = requests.get(\n    "' + parts.url + '",\n    params={\n' + py +
+      '\n    },\n    headers={"X-API-Key": os.environ["SERPENT_API_KEY"]},\n    timeout=60,\n)\nresponse.raise_for_status()\nprint(response.json())';
+  }
+  if (lang === "node") {
+    var js = parts.pairs.map(function (p) { return "  " + p[0] + ": " + JSON.stringify(p[1]) + ","; }).join("\n");
+    return 'const params = new URLSearchParams({\n' + js + '\n});\n\nconst response = await fetch("' + parts.url + '?" + params, {\n' +
+      '  headers: { "X-API-Key": process.env.SERPENT_API_KEY },\n});\nif (!response.ok) throw new Error("HTTP " + response.status);\nconsole.log(await response.json());';
+  }
+  return 'curl "' + parts.url + "?" + encodeParams(parts.pairs) + '" \\\n  -H "X-API-Key: $SERPENT_API_KEY"';
 }
 
 if (typeof module !== "undefined") {
@@ -312,6 +396,8 @@ if (typeof module !== "undefined") {
   var LANGUAGES = [["", "Not set"], ["en", "English"], ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"],
     ["nl", "Dutch"], ["sv", "Swedish"], ["pl", "Polish"], ["tr", "Turkish"], ["ru", "Russian"], ["ar", "Arabic"], ["hi", "Hindi"],
     ["id", "Indonesian"], ["th", "Thai"], ["vi", "Vietnamese"], ["ja", "Japanese"], ["ko", "Korean"], ["zh-CN", "Chinese (Simplified)"], ["zh-TW", "Chinese (Traditional)"]];
+
+  var snippetLang = "curl";
 
   function $(id) { return document.getElementById(id); }
 
@@ -344,7 +430,7 @@ if (typeof module !== "undefined") {
     $("outUrl").textContent = url || "Enter keywords to build a URL.";
     $("outQuery").textContent = buildQuery(o) || "No query yet.";
     $("outUule").textContent = uule || (o.loc.trim() ? "That name is too long to encode. Use 63 characters or fewer." : "Enter a location name to generate a UULE value.");
-    $("outApi").textContent = buildApiRequest(o) || "Enter keywords to build a request.";
+    $("outApi").textContent = buildApiRequest(o, snippetLang) || "Enter keywords to build a request.";
     var open = $("openUrl");
     if (url) { open.href = url; open.removeAttribute("aria-disabled"); }
     else { open.href = "#"; open.setAttribute("aria-disabled", "true"); }
@@ -366,8 +452,18 @@ if (typeof module !== "undefined") {
   $("form").addEventListener("change", render);
   $("copyUrl").addEventListener("click", function () { copy(buildGoogleUrl(read()), "URL"); });
   $("copyUule").addEventListener("click", function () { copy(buildUule(read().loc), "UULE"); });
-  $("copyApi").addEventListener("click", function () { copy(buildApiRequest(read()), "Request"); });
+  $("copyApi").addEventListener("click", function () { copy(buildApiRequest(read(), snippetLang), "Request"); });
   $("openUrl").addEventListener("click", function (e) { if (!buildGoogleUrl(read())) e.preventDefault(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (btn) {
+    btn.addEventListener("click", function () {
+      snippetLang = btn.getAttribute("data-lang");
+      Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
 
   render();
 })();
