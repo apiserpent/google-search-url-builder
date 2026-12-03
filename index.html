@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Search URL Builder and UULE Generator | Serpent API</title>
+<meta name="description" content="Free tool to build a Google search URL with country, language, date range, search operators and a UULE location. Runs in your browser. Also shows the matching Serpent API request.">
+<link rel="canonical" href="https://apiserpent.github.io/google-search-url-builder/">
+<meta property="og:title" content="Google Search URL Builder and UULE Generator">
+<meta property="og:description" content="Build a Google search URL with country, language, date range, operators and a UULE location. Free, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apiserpent.github.io/google-search-url-builder/">
+<style>
+  :root { --bg:#0b1512; --panel:#12211c; --line:#22382f; --text:#e8f1ed; --muted:#9db3a9; --accent:#2fb89a; --accent-ink:#06231c; --field:#07100d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  .brand { font-weight:700; font-size:20px; color:var(--text); text-decoration:none; }
+  nav a { margin-left:20px; color:var(--muted); text-decoration:none; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { padding: 40px 0 28px; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height:1.2; margin:0 0 14px; text-wrap: balance; }
+  .sub { color:var(--muted); font-size:18px; max-width:760px; margin:0; }
+  section { padding: 36px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 16px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .tool { display:grid; gap:22px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:start; padding-bottom:40px; }
+  @media (max-width: 860px) { .tool { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  fieldset { border:0; padding:0; margin:0 0 18px; }
+  legend { font-weight:600; padding:0; margin-bottom:10px; color:var(--text); }
+  .row { display:grid; gap:12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:12px; }
+  label span { display:block; margin-bottom:5px; }
+  input[type=text], select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line);
+         background:var(--field); color:var(--text); font-size:15px; font-family:inherit; }
+  input[type=text]:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px 18px; }
+  .checks label { display:flex; align-items:center; gap:8px; margin:0; color:var(--text); font-size:14px; }
+  .hint { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
+  .out h3 { margin-top:0; }
+  .outbox { background:var(--field); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13.5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap:anywhere; white-space:pre-wrap; min-height:48px; margin:0 0 10px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  button, .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  button.primary, .btn.primary { background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent); }
+  button.ghost, .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .status { color:var(--muted); font-size:13px; min-height:18px; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:520px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:15px; }
+  th { color:var(--muted); font-weight:600; font-size:14px; }
+  td code, p code, li code { background:var(--field); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:13.5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  p.body { color:var(--muted); max-width:820px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="https://apiserpent.com/">Serpent API</a>
+  <nav>
+    <a href="https://apiserpent.com/docs">Docs</a>
+    <a href="https://github.com/apiserpent">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Google Search URL Builder and UULE Generator</h1>
+  <p class="sub">Set the country, language, date range, search operators and an exact location, and get a Google search URL you can open or share. Everything runs in your browser; nothing you type is sent anywhere.</p>
+</div>
+
+<div class="tool">
+  <form class="card" id="form" onsubmit="return false">
+    <fieldset>
+      <legend>Search</legend>
+      <label><span>Keywords</span><input type="text" id="q" value="coffee shops" autocomplete="off"></label>
+      <div class="row">
+        <label><span>Exact phrase</span><input type="text" id="exact" placeholder="best espresso" autocomplete="off"></label>
+        <label><span>Exclude words</span><input type="text" id="exclude" placeholder="starbucks chain" autocomplete="off"></label>
+        <label><span>Only this site (site:)</span><input type="text" id="site" placeholder="example.com" autocomplete="off"></label>
+        <label><span>Word in title (intitle:)</span><input type="text" id="intitle" placeholder="guide" autocomplete="off"></label>
+        <label><span>File type (filetype:)</span><input type="text" id="filetype" placeholder="pdf" autocomplete="off"></label>
+        <label><span>Result type</span>
+          <select id="tbm">
+            <option value="">Web</option>
+            <option value="nws">News</option>
+            <option value="isch">Images</option>
+            <option value="vid">Videos</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Country, language and time</legend>
+      <div class="row">
+        <label><span>Country (gl)</span><select id="gl"></select></label>
+        <label><span>Interface language (hl)</span><select id="hl"></select></label>
+        <label><span>Date range</span>
+          <select id="time">
+            <option value="">Any time</option>
+            <option value="h">Past hour</option>
+            <option value="d">Past 24 hours</option>
+            <option value="w">Past week</option>
+            <option value="m">Past month</option>
+            <option value="y">Past year</option>
+          </select>
+        </label>
+        <label><span>Start at result</span>
+          <select id="start">
+            <option value="0">1 (first page)</option>
+            <option value="10">11 (page 2)</option>
+            <option value="20">21 (page 3)</option>
+            <option value="30">31 (page 4)</option>
+            <option value="40">41 (page 5)</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Exact location (UULE)</legend>
+      <label><span>Canonical location name</span><input type="text" id="loc" placeholder="Austin,Texas,United States" autocomplete="off"></label>
+      <p class="hint">Use the name exactly as Google lists it in its geo targets table: city, region and country separated by commas with no spaces after the commas.</p>
+    </fieldset>
+
+    <fieldset style="margin-bottom:0">
+      <legend>Options</legend>
+      <div class="checks">
+        <label><input type="checkbox" id="pws" checked> Turn off personalisation (pws=0)</label>
+        <label><input type="checkbox" id="filter"> Show omitted results (filter=0)</label>
+        <label><input type="checkbox" id="nfpr"> No spelling correction (nfpr=1)</label>
+        <label><input type="checkbox" id="safe"> SafeSearch on (safe=active)</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="card out" aria-live="polite">
+    <h3>Google search URL</h3>
+    <p class="outbox" id="outUrl"></p>
+    <div class="actions">
+      <button class="primary" type="button" id="copyUrl">Copy URL</button>
+      <a class="btn ghost" id="openUrl" href="#" target="_blank" rel="noopener">Open in Google</a>
+    </div>
+
+    <h3>Query with operators</h3>
+    <p class="outbox" id="outQuery"></p>
+
+    <h3>UULE value</h3>
+    <p class="outbox" id="outUule"></p>
+    <div class="actions">
+      <button class="ghost" type="button" id="copyUule">Copy UULE</button>
+    </div>
+
+    <h3>Same search as JSON, by API</h3>
+    <p class="outbox" id="outApi"></p>
+    <div class="actions">
+      <button class="ghost" type="button" id="copyApi">Copy request</button>
+      <a class="btn ghost" href="https://apiserpent.com/docs">API docs</a>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+</div>
+
+<section>
+  <h2>What each parameter does</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>Example</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>q</code></td><td><code>q=coffee+shops</code></td><td>The search query, including any operators.</td></tr>
+      <tr><td><code>gl</code></td><td><code>gl=de</code></td><td>Country to search from, as a two-letter code.</td></tr>
+      <tr><td><code>hl</code></td><td><code>hl=de</code></td><td>Language of the Google interface.</td></tr>
+      <tr><td><code>uule</code></td><td><code>uule=w+CAIQICI...</code></td><td>An encoded location, down to city level.</td></tr>
+      <tr><td><code>tbs</code></td><td><code>tbs=qdr:w</code></td><td>Date range: <code>h</code> hour, <code>d</code> day, <code>w</code> week, <code>m</code> month, <code>y</code> year.</td></tr>
+      <tr><td><code>tbm</code></td><td><code>tbm=nws</code></td><td>Result type: <code>nws</code> news, <code>isch</code> images, <code>vid</code> videos.</td></tr>
+      <tr><td><code>start</code></td><td><code>start=10</code></td><td>Offset of the first result. 10 is page 2.</td></tr>
+      <tr><td><code>pws</code></td><td><code>pws=0</code></td><td>Turns off personalised results.</td></tr>
+      <tr><td><code>filter</code></td><td><code>filter=0</code></td><td>Shows results Google would otherwise omit as near-duplicates.</td></tr>
+      <tr><td><code>nfpr</code></td><td><code>nfpr=1</code></td><td>Stops Google replacing the query with a spelling correction.</td></tr>
+      <tr><td><code>safe</code></td><td><code>safe=active</code></td><td>Turns SafeSearch on.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>How the UULE value is built</h2>
+  <p class="body">A UULE value is three pieces joined together: the fixed prefix <code>w+CAIQICI</code>, one character that encodes the length of the location name, and the location name itself in Base64. The length character is taken from the alphabet <code>A-Z a-z 0-9 - _</code>, so a 31-character name uses the 32nd character, <code>f</code>. For <code>New York,New York,United States</code> the result is <code>w+CAIQICIfTmV3IFlvcmssTmV3IFlvcmssVW5pdGVkIFN0YXRlcw</code>.</p>
+  <p class="body">The location name has to match an entry in Google's geo targets list. A name Google does not recognise is ignored, and the search falls back to the country in <code>gl</code>.</p>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Does this tool send my searches anywhere?</summary><p>No. The URL is assembled by JavaScript on this page. Nothing is sent until you open the Google link yourself.</p></details>
+  <details><summary>Why do I see different results from someone in that country?</summary><p>The URL parameters tell Google which country, language and location to use, but Google also looks at your IP address, device and sign-in state. For results that match a real local user, the request has to come from that location.</p></details>
+  <details><summary>Can I get more than 10 results per page?</summary><p>Use the start offset to move through pages. This tool does not set a results-per-page value, because Google no longer reliably honours one.</p></details>
+  <details><summary>How do I get these results as data instead of a web page?</summary><p>That is what a SERP API is for. The request shown under "Same search as JSON, by API" returns the results as structured JSON from <a href="https://apiserpent.com/">Serpent API</a>. It needs an API key; new accounts start with 10 free calls.</p></details>
+</section>
+
+<footer>
+  Free tool by <a href="https://apiserpent.com/">Serpent API</a>. Google is a trademark of Google LLC; this tool is not affiliated with Google.
+</footer>
+
+</div>
+
+<script id="logic">
+// Pure functions: no DOM access, so they can be tested on their own.
+var UULE_KEY = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+function utf8Bytes(str) {
+  return Array.from(new TextEncoder().encode(str));
+}
+
+function base64FromBytes(bytes) {
+  var bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/=+$/, "");
+}
+
+// Returns "" when there is no name or the name is too long to encode (64+ bytes).
+function buildUule(name) {
+  var clean = (name || "").trim();
+  if (!clean) return "";
+  var bytes = utf8Bytes(clean);
+  if (bytes.length >= UULE_KEY.length) return "";
+  return "w+CAIQICI" + UULE_KEY.charAt(bytes.length) + base64FromBytes(bytes);
+}
+
+function words(str) {
+  return (str || "").trim().split(/\s+/).filter(Boolean);
+}
+
+function cleanDomain(site) {
+  return (site || "").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+}
+
+function buildQuery(o) {
+  var parts = [];
+  if ((o.q || "").trim()) parts.push(o.q.trim());
+  if ((o.exact || "").trim()) parts.push('"' + o.exact.trim().replace(/"/g, "") + '"');
+  words(o.exclude).forEach(function (w) { parts.push("-" + w.replace(/^-+/, "")); });
+  var site = cleanDomain(o.site);
+  if (site) parts.push("site:" + site);
+  if (words(o.intitle).length) parts.push("intitle:" + words(o.intitle)[0]);
+  var ft = (o.filetype || "").trim().replace(/^\./, "");
+  if (ft) parts.push("filetype:" + ft);
+  return parts.join(" ");
+}
+
+function encodeParams(pairs) {
+  return pairs.map(function (p) {
+    return encodeURIComponent(p[0]) + "=" + encodeURIComponent(p[1]).replace(/%20/g, "+");
+  }).join("&");
+}
+
+function buildGoogleUrl(o) {
+  var query = buildQuery(o);
+  if (!query) return "";
+  var pairs = [["q", query]];
+  if (o.gl) pairs.push(["gl", o.gl]);
+  if (o.hl) pairs.push(["hl", o.hl]);
+  if (o.tbm) pairs.push(["tbm", o.tbm]);
+  if (o.time) pairs.push(["tbs", "qdr:" + o.time]);
+  if (o.start && o.start !== "0") pairs.push(["start", o.start]);
+  if (o.pws) pairs.push(["pws", "0"]);
+  if (o.filter) pairs.push(["filter", "0"]);
+  if (o.nfpr) pairs.push(["nfpr", "1"]);
+  if (o.safe) pairs.push(["safe", "active"]);
+  var url = "https://www.google.com/search?" + encodeParams(pairs);
+  var uule = buildUule(o.loc);
+  // UULE is appended unencoded: its "+" is part of the value, not a space.
+  if (uule) url += "&uule=" + uule;
+  return url;
+}
+
+// Serpent API request for the same search. Only documented parameters are used.
+function buildApiRequest(o) {
+  var query = buildQuery(o);
+  if (!query) return "";
+  var path = { "": "/api/search", nws: "/api/news", isch: "/api/images", vid: "/api/videos" }[o.tbm || ""];
+  var pairs = [["q", query]];
+  if (o.gl) pairs.push(["country", o.gl]);
+  // The images endpoint has no freshness parameter and the videos endpoint has no language parameter.
+  if (o.hl && o.tbm !== "vid") pairs.push(["language", o.hl]);
+  if (o.time && o.tbm !== "isch") pairs.push(["freshness", o.time]);
+  return 'curl "https://apiserpent.com' + path + "?" + encodeParams(pairs) + '" \\\n  -H "X-API-Key: $SERPENT_API_KEY"';
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { buildUule: buildUule, buildQuery: buildQuery, buildGoogleUrl: buildGoogleUrl, buildApiRequest: buildApiRequest };
+}
+</script>
+
+<script>
+(function () {
+  var COUNTRIES = [["", "Not set"], ["us", "United States"], ["gb", "United Kingdom"], ["ca", "Canada"], ["au", "Australia"], ["in", "India"],
+    ["de", "Germany"], ["fr", "France"], ["es", "Spain"], ["it", "Italy"], ["nl", "Netherlands"], ["se", "Sweden"], ["pl", "Poland"],
+    ["br", "Brazil"], ["mx", "Mexico"], ["ar", "Argentina"], ["jp", "Japan"], ["kr", "South Korea"], ["sg", "Singapore"], ["id", "Indonesia"],
+    ["ph", "Philippines"], ["th", "Thailand"], ["vn", "Vietnam"], ["tr", "Turkey"], ["ae", "United Arab Emirates"], ["sa", "Saudi Arabia"],
+    ["za", "South Africa"], ["ng", "Nigeria"], ["eg", "Egypt"], ["ie", "Ireland"], ["nz", "New Zealand"], ["ch", "Switzerland"]];
+  var LANGUAGES = [["", "Not set"], ["en", "English"], ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"],
+    ["nl", "Dutch"], ["sv", "Swedish"], ["pl", "Polish"], ["tr", "Turkish"], ["ru", "Russian"], ["ar", "Arabic"], ["hi", "Hindi"],
+    ["id", "Indonesian"], ["th", "Thai"], ["vi", "Vietnamese"], ["ja", "Japanese"], ["ko", "Korean"], ["zh-CN", "Chinese (Simplified)"], ["zh-TW", "Chinese (Traditional)"]];
+
+  function $(id) { return document.getElementById(id); }
+
+  function fill(select, items, selected) {
+    items.forEach(function (it) {
+      var opt = document.createElement("option");
+      opt.value = it[0];
+      opt.textContent = it[0] ? it[1] + " (" + it[0] + ")" : it[1];
+      if (it[0] === selected) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  fill($("gl"), COUNTRIES, "us");
+  fill($("hl"), LANGUAGES, "en");
+
+  function read() {
+    return {
+      q: $("q").value, exact: $("exact").value, exclude: $("exclude").value, site: $("site").value,
+      intitle: $("intitle").value, filetype: $("filetype").value, tbm: $("tbm").value,
+      gl: $("gl").value, hl: $("hl").value, time: $("time").value, start: $("start").value, loc: $("loc").value,
+      pws: $("pws").checked, filter: $("filter").checked, nfpr: $("nfpr").checked, safe: $("safe").checked
+    };
+  }
+
+  function render() {
+    var o = read();
+    var url = buildGoogleUrl(o);
+    var uule = buildUule(o.loc);
+    $("outUrl").textContent = url || "Enter keywords to build a URL.";
+    $("outQuery").textContent = buildQuery(o) || "No query yet.";
+    $("outUule").textContent = uule || (o.loc.trim() ? "That name is too long to encode. Use 63 characters or fewer." : "Enter a location name to generate a UULE value.");
+    $("outApi").textContent = buildApiRequest(o) || "Enter keywords to build a request.";
+    var open = $("openUrl");
+    if (url) { open.href = url; open.removeAttribute("aria-disabled"); }
+    else { open.href = "#"; open.setAttribute("aria-disabled", "true"); }
+    $("status").textContent = "";
+  }
+
+  function copy(text, label) {
+    if (!text) { $("status").textContent = "Nothing to copy yet."; return; }
+    var done = function () { $("status").textContent = label + " copied."; };
+    var fail = function () { $("status").textContent = "Copy failed. Select the text and copy it manually."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+
+  $("form").addEventListener("input", render);
+  $("form").addEventListener("change", render);
+  $("copyUrl").addEventListener("click", function () { copy(buildGoogleUrl(read()), "URL"); });
+  $("copyUule").addEventListener("click", function () { copy(buildUule(read().loc), "UULE"); });
+  $("copyApi").addEventListener("click", function () { copy(buildApiRequest(read()), "Request"); });
+  $("openUrl").addEventListener("click", function (e) { if (!buildGoogleUrl(read())) e.preventDefault(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
